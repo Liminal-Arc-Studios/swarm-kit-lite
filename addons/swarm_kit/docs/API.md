@@ -1,4 +1,4 @@
-# Swarm Kit API reference
+# Swarm Kit Lite API reference
 
 ## Nodes
 
@@ -10,7 +10,6 @@ Runs a `SwarmKitWaveSchedule`.
 | schedule | SwarmKitWaveSchedule | waves to run |
 | target | SwarmKitTarget | what enemies chase |
 | pool | SwarmKitPool | created automatically if empty |
-| swarm | SwarmKitSwarm | needed for `use_swarm` enemies |
 | enemy_parent | Node | where full enemies are added (default: the spawner) |
 | autostart | bool | start on ready |
 | auto_advance | bool | go to the next wave when one is cleared |
@@ -46,20 +45,6 @@ States are child nodes, addressed by node name. Override `enter()`, `exit()`, `u
 `physics_update(delta)`. Set `uses_update = false` in `_init()` if your state only needs physics.
 Built-ins: `SwarmKitStateSpawn`, `SwarmKitStateChase`, `SwarmKitStateAttack`, `SwarmKitStateStagger`, `SwarmKitStateDeath`.
 
-### SwarmKitSwarm (Node2D)
-| Member | Notes |
-| --- | --- |
-| target | SwarmKitTarget |
-| update_mode | Process (default, variable step, degrades smoothly) or Physics (fixed ticks) |
-| simulation_rate | Process mode: updates per second, default 60 (0 = every frame) |
-| capacity_per_type | max alive per enemy type (<= 65535) |
-| separation_radius / strength / stagger | crowd spacing and its CPU cost |
-| recycle_distance | teleport far stragglers back toward the player (0 = off) |
-| `spawn(def, position, hp_scale = 1, damage_scale = 1) -> int` | id or -1 when full |
-| `query_circle(center, radius) -> PackedInt32Array` | ids in range |
-| `damage_one(id, amount)`, `damage_ids(ids, amount)`, `damage_circle(center, radius, amount)` | |
-| `get_position_of(id)`, `is_alive(id)`, `alive_count()`, `clear()` | |
-
 ### SwarmKitTarget (Node)
 `target_node` or `target_group` (default `player`). `get_target()`, `has_target()`, `get_target_position()`.
 
@@ -81,7 +66,7 @@ Static: `SwarmKitPickup.magnet_all()`, `SwarmKitPickup.live_count()`.
 
 | Resource | Fields |
 | --- | --- |
-| SwarmKitEnemyDef | id, display_name, scene, use_swarm, swarm_texture, swarm_scale, tint, max_hp, damage, speed, attack_range, attack_cooldown, is_boss, xp_value, gold_value, tags |
+| SwarmKitEnemyDef | id, display_name, scene, tint, max_hp, damage, speed, attack_range, attack_cooldown, is_boss, xp_value, gold_value, tags |
 | SwarmKitSpawnEntry | enemy, weight |
 | SwarmKitEliteModifier | id, hp_mult, damage_mult, speed_mult, cooldown_mult, regen_per_sec, scale_mult, tint, reward_mult |
 | SwarmKitWaveEvent | at_time_sec, repeat_every_sec, pattern, count, entries |
