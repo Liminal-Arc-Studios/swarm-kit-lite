@@ -1,0 +1,11 @@
+# Normalize line endings
+* text=auto eol=lf
+*.png binary
+
+# Keep the Godot Asset Library download to just addons/swarm_kit/
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/README.md export-ignore
+/LICENSE export-ignore
+/icon.png export-ignore
+/screenshots export-ignore

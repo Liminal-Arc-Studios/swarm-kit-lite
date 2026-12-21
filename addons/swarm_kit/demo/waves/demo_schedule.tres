@@ -1,0 +1,166 @@
+[gd_resource type="Resource" script_class="SwarmKitWaveSchedule" format=3]
+
+[ext_resource type="Script" path="res://addons/swarm_kit/resources/wave_schedule.gd" id="1_0tm3c"]
+[ext_resource type="Script" path="res://addons/swarm_kit/resources/wave_def.gd" id="2_wyq64"]
+[ext_resource type="Script" path="res://addons/swarm_kit/resources/elite_modifier.gd" id="3_ft7rd"]
+[ext_resource type="Script" path="res://addons/swarm_kit/resources/spawn_entry.gd" id="4_mujsq"]
+[ext_resource type="Resource" path="res://addons/swarm_kit/demo/enemies/bat.tres" id="5_x2gxu"]
+[ext_resource type="Script" path="res://addons/swarm_kit/resources/wave_event.gd" id="6_3sdjb"]
+[ext_resource type="Script" path="res://addons/swarm_kit/resources/patterns/ring_pattern.gd" id="7_b6m38"]
+[ext_resource type="Resource" path="res://addons/swarm_kit/demo/waves/elite_haste.tres" id="8_vuv76"]
+[ext_resource type="Resource" path="res://addons/swarm_kit/demo/waves/elite_tough.tres" id="9_k6ets"]
+[ext_resource type="Resource" path="res://addons/swarm_kit/demo/enemies/skull.tres" id="10_xkr65"]
+[ext_resource type="Resource" path="res://addons/swarm_kit/demo/enemies/ghoul.tres" id="11_unpk5"]
+[ext_resource type="Script" path="res://addons/swarm_kit/resources/patterns/burst_pattern.gd" id="12_ghu16"]
+[ext_resource type="Resource" path="res://addons/swarm_kit/demo/waves/elite_regen.tres" id="13_meclt"]
+[ext_resource type="Resource" path="res://addons/swarm_kit/demo/enemies/brute.tres" id="14_pyn0i"]
+[ext_resource type="Resource" path="res://addons/swarm_kit/demo/enemies/bone_lich.tres" id="15_g53yr"]
+
+[sub_resource type="Resource" id="Resource_pk37g"]
+script = ExtResource("4_mujsq")
+enemy = ExtResource("5_x2gxu")
+
+[sub_resource type="Resource" id="Resource_ccyec"]
+script = ExtResource("7_b6m38")
+
+[sub_resource type="Resource" id="Resource_ua1c4"]
+script = ExtResource("6_3sdjb")
+at_time_sec = 20.0
+pattern = SubResource("Resource_ccyec")
+count = 16
+
+[sub_resource type="Curve" id="Curve_ein0j"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 0.6), 0.0, 0.0, 0, 0, Vector2(1, 2), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Resource" id="Resource_j4j7k"]
+script = ExtResource("2_wyq64")
+display_name = "Night falls"
+duration_sec = 45.0
+spawn_rate = 6.0
+rate_curve = SubResource("Curve_ein0j")
+entries = Array[ExtResource("4_mujsq")]([SubResource("Resource_pk37g")])
+events = Array[ExtResource("6_3sdjb")]([SubResource("Resource_ua1c4")])
+
+[sub_resource type="Resource" id="Resource_0mg17"]
+script = ExtResource("4_mujsq")
+enemy = ExtResource("5_x2gxu")
+weight = 3.0
+
+[sub_resource type="Resource" id="Resource_fut2d"]
+script = ExtResource("4_mujsq")
+enemy = ExtResource("10_xkr65")
+weight = 1.5
+
+[sub_resource type="Resource" id="Resource_m4qvm"]
+script = ExtResource("4_mujsq")
+enemy = ExtResource("11_unpk5")
+
+[sub_resource type="Resource" id="Resource_ilnjk"]
+script = ExtResource("4_mujsq")
+enemy = ExtResource("5_x2gxu")
+
+[sub_resource type="Resource" id="Resource_5boel"]
+script = ExtResource("12_ghu16")
+
+[sub_resource type="Resource" id="Resource_p66by"]
+script = ExtResource("6_3sdjb")
+at_time_sec = 15.0
+repeat_every_sec = 20.0
+pattern = SubResource("Resource_5boel")
+count = 25
+entries = Array[ExtResource("4_mujsq")]([SubResource("Resource_ilnjk")])
+
+[sub_resource type="Resource" id="Resource_2dop6"]
+script = ExtResource("2_wyq64")
+display_name = "The dead stir"
+spawn_rate = 9.0
+rate_curve = SubResource("Curve_ein0j")
+entries = Array[ExtResource("4_mujsq")]([SubResource("Resource_0mg17"), SubResource("Resource_fut2d"), SubResource("Resource_m4qvm")])
+events = Array[ExtResource("6_3sdjb")]([SubResource("Resource_p66by")])
+elite_chance = 0.1
+elite_modifiers = Array[ExtResource("3_ft7rd")]([ExtResource("8_vuv76"), ExtResource("9_k6ets")])
+
+[sub_resource type="Resource" id="Resource_cd2hm"]
+script = ExtResource("4_mujsq")
+enemy = ExtResource("5_x2gxu")
+weight = 3.0
+
+[sub_resource type="Resource" id="Resource_p7c7b"]
+script = ExtResource("4_mujsq")
+enemy = ExtResource("10_xkr65")
+weight = 2.0
+
+[sub_resource type="Resource" id="Resource_dnfq1"]
+script = ExtResource("4_mujsq")
+enemy = ExtResource("11_unpk5")
+weight = 1.5
+
+[sub_resource type="Resource" id="Resource_u8xsm"]
+script = ExtResource("4_mujsq")
+enemy = ExtResource("14_pyn0i")
+weight = 0.5
+
+[sub_resource type="Resource" id="Resource_32y7h"]
+script = ExtResource("4_mujsq")
+enemy = ExtResource("10_xkr65")
+
+[sub_resource type="Resource" id="Resource_i0g6w"]
+script = ExtResource("7_b6m38")
+radius = 260.0
+
+[sub_resource type="Resource" id="Resource_ceh2a"]
+script = ExtResource("6_3sdjb")
+at_time_sec = 10.0
+repeat_every_sec = 15.0
+pattern = SubResource("Resource_i0g6w")
+count = 30
+entries = Array[ExtResource("4_mujsq")]([SubResource("Resource_32y7h")])
+
+[sub_resource type="Resource" id="Resource_3cc51"]
+script = ExtResource("2_wyq64")
+display_name = "Brutes at the gate"
+spawn_rate = 14.0
+rate_curve = SubResource("Curve_ein0j")
+entries = Array[ExtResource("4_mujsq")]([SubResource("Resource_cd2hm"), SubResource("Resource_p7c7b"), SubResource("Resource_dnfq1"), SubResource("Resource_u8xsm")])
+events = Array[ExtResource("6_3sdjb")]([SubResource("Resource_ceh2a")])
+elite_chance = 0.15
+elite_modifiers = Array[ExtResource("3_ft7rd")]([ExtResource("8_vuv76"), ExtResource("9_k6ets"), ExtResource("13_meclt")])
+
+[sub_resource type="Resource" id="Resource_xgi5e"]
+script = ExtResource("4_mujsq")
+enemy = ExtResource("5_x2gxu")
+weight = 4.0
+
+[sub_resource type="Resource" id="Resource_wu3ne"]
+script = ExtResource("4_mujsq")
+enemy = ExtResource("10_xkr65")
+weight = 3.0
+
+[sub_resource type="Resource" id="Resource_ypsmm"]
+script = ExtResource("4_mujsq")
+enemy = ExtResource("11_unpk5")
+
+[sub_resource type="Resource" id="Resource_4ukds"]
+script = ExtResource("4_mujsq")
+enemy = ExtResource("14_pyn0i")
+weight = 0.7
+
+[sub_resource type="Resource" id="Resource_dsa5c"]
+script = ExtResource("2_wyq64")
+display_name = "The Bone Lich"
+duration_sec = 45.0
+spawn_rate = 20.0
+rate_curve = SubResource("Curve_ein0j")
+max_alive = 2500
+entries = Array[ExtResource("4_mujsq")]([SubResource("Resource_xgi5e"), SubResource("Resource_wu3ne"), SubResource("Resource_ypsmm"), SubResource("Resource_4ukds")])
+elite_chance = 0.2
+elite_modifiers = Array[ExtResource("3_ft7rd")]([ExtResource("8_vuv76"), ExtResource("9_k6ets"), ExtResource("13_meclt")])
+boss = ExtResource("15_g53yr")
+hp_scale = 1.2
+
+[resource]
+script = ExtResource("1_0tm3c")
+waves = Array[ExtResource("2_wyq64")]([SubResource("Resource_j4j7k"), SubResource("Resource_2dop6"), SubResource("Resource_3cc51"), SubResource("Resource_dsa5c")])
+break_between_waves_sec = 3.0

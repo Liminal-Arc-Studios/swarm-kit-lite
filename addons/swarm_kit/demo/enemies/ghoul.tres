@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SwarmKitEnemyDef" format=3]
+
+[ext_resource type="PackedScene" path="res://addons/swarm_kit/demo/basic_enemy.tscn" id="1_so5rf"]
+[ext_resource type="Script" path="res://addons/swarm_kit/resources/enemy_def.gd" id="2_deoqy"]
+
+[resource]
+script = ExtResource("2_deoqy")
+id = &"ghoul"
+display_name = "Ghoul"
+scene = ExtResource("1_so5rf")
+max_hp = 14.0
+damage = 8.0
+speed = 85.0
+xp_value = 3
+gold_value = 1
+tags = PackedStringArray()

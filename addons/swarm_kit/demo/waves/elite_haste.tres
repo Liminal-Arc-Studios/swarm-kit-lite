@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SwarmKitEliteModifier" format=3]
+
+[ext_resource type="Script" path="res://addons/swarm_kit/resources/elite_modifier.gd" id="1_1re5s"]
+
+[resource]
+script = ExtResource("1_1re5s")
+id = &"haste"
+speed_mult = 1.35
+cooldown_mult = 0.7
+tint = Color(1.4, 1.2, 0.6, 1)

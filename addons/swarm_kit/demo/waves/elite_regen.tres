@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SwarmKitEliteModifier" format=3]
+
+[ext_resource type="Script" path="res://addons/swarm_kit/resources/elite_modifier.gd" id="1_tuirh"]
+
+[resource]
+script = ExtResource("1_tuirh")
+id = &"regen"
+regen_per_sec = 4.0
+tint = Color(0.6, 1.4, 1.4, 1)

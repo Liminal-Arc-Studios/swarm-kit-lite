@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SwarmKitEnemyDef" format=3]
+
+[ext_resource type="PackedScene" path="res://addons/swarm_kit/demo/skull_enemy.tscn" id="1_qair0"]
+[ext_resource type="Script" path="res://addons/swarm_kit/resources/enemy_def.gd" id="2_vy10w"]
+[ext_resource type="Texture2D" path="res://addons/swarm_kit/demo/art/skull.png" id="3_26kcm"]
+
+[resource]
+script = ExtResource("2_vy10w")
+id = &"skull"
+display_name = "Skull"
+scene = ExtResource("1_qair0")
+use_swarm = true
+swarm_texture = ExtResource("3_26kcm")
+tint = Color(0.95, 0.95, 0.85, 1)
+max_hp = 8.0
+speed = 70.0
+attack_range = 14.0
+xp_value = 2
+tags = PackedStringArray("swarm")

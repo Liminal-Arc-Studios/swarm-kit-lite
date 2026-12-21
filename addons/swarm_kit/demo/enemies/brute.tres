@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SwarmKitEnemyDef" format=3]
+
+[ext_resource type="PackedScene" path="res://addons/swarm_kit/demo/brute_enemy.tscn" id="1_67g2j"]
+[ext_resource type="Script" path="res://addons/swarm_kit/resources/enemy_def.gd" id="2_tsa36"]
+
+[resource]
+script = ExtResource("2_tsa36")
+id = &"brute"
+display_name = "Brute"
+scene = ExtResource("1_67g2j")
+max_hp = 45.0
+damage = 15.0
+speed = 55.0
+attack_range = 28.0
+attack_cooldown = 1.4
+xp_value = 8
+gold_value = 3
+tags = PackedStringArray("brute")

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SwarmKitEnemyDef" format=3]
+
+[ext_resource type="PackedScene" path="res://addons/swarm_kit/demo/boss_enemy.tscn" id="1_ffku1"]
+[ext_resource type="Script" path="res://addons/swarm_kit/resources/enemy_def.gd" id="2_wioco"]
+
+[resource]
+script = ExtResource("2_wioco")
+id = &"lich"
+display_name = "Bone Lich"
+scene = ExtResource("1_ffku1")
+max_hp = 600.0
+damage = 25.0
+speed = 60.0
+attack_range = 40.0
+is_boss = true
+xp_value = 50
+gold_value = 25
+tags = PackedStringArray()

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SwarmKitEliteModifier" format=3]
+
+[ext_resource type="Script" path="res://addons/swarm_kit/resources/elite_modifier.gd" id="1_07w8l"]
+
+[resource]
+script = ExtResource("1_07w8l")
+id = &"tough"
+hp_mult = 2.0
+tint = Color(0.8, 1.3, 0.8, 1)
